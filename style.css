@@ -1,0 +1,195 @@
+*{
+    box-sizing: border-box;
+    padding: 0%;
+    margin: 0%;
+}
+main {
+    width: 50%;
+    max-width: 500px;
+    height: 500px;
+    border-radius: 12px;
+    margin-top: 20px;
+    margin-left: 20px;
+    padding: 20px;
+    /* background: rgb(222, 206, 177); */
+    background: rgb(255, 255, 255);
+    box-shadow: 0px 0px 12px rgba(0,0,0,0.2);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+main h1,h2{
+    text-align: center;
+}
+aside {
+    margin-top: 15px;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-weight: bold;
+}
+aside span {
+    font-size: 15px;
+}
+
+
+#taskList div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0;
+}
+
+#taskList span {
+    flex-grow: 1;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+#taskList {
+    max-height: 250px; /* adjust as you like */
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+/* this is for the line through when the check box is clicked */
+.completedTask {
+    text-decoration: line-through;
+    color: gray;
+}
+
+nav{
+    height: 50px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+#taskInput{
+    height: 20px;
+}
+
+
+#add{
+    width: 80px;
+    height: 20px;
+    border-radius: 200px;
+    background-color: rgb(26, 25, 26);
+    color: white;
+}
+
+#add:hover{
+    background-color: blue;
+    color: white;
+    border: none;
+}
+
+/* ANIMATIONS    */
+
+/* Task appears smoothly */
+.task-enter {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: 0.3s;
+}
+
+.task-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Task delete animation */
+.task-exit {
+    opacity: 1;
+    transform: scale(1);
+    transition: 0.3s;
+}
+
+.task-exit-active {
+    opacity: 0;
+    transform: scale(0.7);
+}
+
+
+/* Toggle button style */
+#toggleTheme {
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+    border: none;
+    background: #007bff;
+    color: white;
+    width: auto;
+    display: block;
+    margin-left: auto;
+}
+
+/* DARK MODE STYLING */
+body.dark-mode {
+    background-color: #1f1f1f;
+    color: white;
+}
+
+body.dark-mode main {
+    background-color: #2b2b2b;
+    box-shadow: 0px 0px 10px rgba(255,255,255,0.1);
+}
+
+body.dark-mode #taskInput {
+    background: #3b3b3b;
+    border: 1px solid #777;
+    color: white;
+}
+
+body.dark-mode button {
+    background: #444;
+    color: white;
+}
+
+body.dark-mode #taskList div {
+    background: #3b3b3b;
+    border-color: #666;
+}
+
+/* Default button style for task buttons */
+#taskList button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+/* EDIT button style */
+#taskList button:nth-child(3) {
+    background-color: #28a745; /* green */
+    color: white;
+}
+
+#taskList button:nth-child(3):hover {
+    background-color: #218838;
+}
+
+/* DELETE button style */
+#taskList button:nth-child(4) {
+    background-color: #dc3545; /* red */
+    color: white;
+}
+
+#taskList button:nth-child(4):hover {
+    background-color: #b52a36;
+}
+
